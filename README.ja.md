@@ -1,19 +1,19 @@
-# Spicetify Connect Output Switcher
+# Spicetify Better Output Changer
 
 [**English**](./README.md) | [**日本語**](./README.ja.md)
 
 Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイス切り替え）と **Exclusive Mode（排他モード）** を、右下の **Connect（デバイスに接続）パネル** 内から直接操作できるようにする [Spicetify](https://spicetify.app/) 拡張機能。
 
-ヘッドホン・スピーカー・外部USB DACなどを切り替えるたびに設定画面を開いて必要がなくなり、再生バーのConnectアイコンで簡単に切り替える。
+ヘッドホン・スピーカー・外部USB DACの切り替えだけでなく、**ビットパーフェクト再生のための Exclusive Mode（排他モード）のON/OFF** も、わざわざ設定画面を開くことなくConnectパネルから**ワンクリックで即切り替え**できる。
 
 ![Preview](./assets/preview.png)
 
-## 主な機能
+## 主な特徴
 
-- **ワンクリック出力デバイス切り替え**：Connectパネル内の `This computer` 直下に、`System default` および接続中の全ローカル出力デバイスを一覧表示し、1クリックで即座に切り替え。
-- **Exclusive Mode（排他モード）トグル統合**：特定の出力デバイスを選択している際、パネル内からそのまま排他モードのON/OFFを切り替え可能。
+- **Exclusive Mode（排他モード）をワンクリックで即切り替え**：高音質・ビットパーフェクト再生ができる Exclusive Mode は、ONにすると他アプリ（Discord・通話・YouTube・ゲーム等）の音が鳴らなくなるため、頻繁にON/OFFを切り替えたくなる機能だ。本拡張機能なら、設定画面を往復せずにConnectパネル下部のスイッチ一発で切り替えられる。
+- **出力デバイスのワンクリック切り替え**：Connectパネル内の `This computer` 直下に、`System default` および接続中の全ローカル出力デバイスを一覧表示。設定画面のプルダウンより少ない手数で即座に切り替え可能。
 - **"No other devices found"欄の非表示**：他のSpotify Connect機器が見つからない時に表示されるトラブルシューティング案内を自動で非表示にし、空きスペースを有効活用（同一ネットワーク上にスマホ等のConnect機器が現れた場合は、Output欄の下に共存して表示）。
-- **デバイス名の2段分割と自動アイコン判別**：`スピーカー (Realtek(R) Audio)` のように長くなりがちなWindowsのデバイス名を「メイン名」と「括弧内の詳細名」の2段に自動分割し、名称からヘッドホン・モニター・スピーカー等のアイコンを自動判別。
+- **デバイス名の2段分割と自動アイコン判別**：`Headphones (Realtek(R) Audio)` のように長くなりがちなWindowsのデバイス名を「メイン名」と「括弧内の詳細名」の2段に自動分割し、名称からヘッドホン・モニター・スピーカー等のアイコンを自動判別。
 - **パネル内オプション設定**：`Output` 見出し右側のスライダーアイコンから、コード編集なしで表示オプションをその場で切り替え・保存可能（Marketplaceからの導入にも対応）。
 - **テーマカラーの自動追従とCSSカスタマイズ**：現在適用しているSpicetify / Marketplaceテーマのアクセントカラーに `color-mix` で自動追従。さらに `--sp-output-*` CSS変数で細部のデザインを自由に上書き可能。
 - **ホットプラグ・リアルタイム同期**：USB DACやBluetooth機器の抜き差し、設定画面側での変更イベントをリアルタイムに検知して表示を更新。
@@ -29,7 +29,7 @@ Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイ
 ### 方法1：Spicetify Marketplace から導入（推奨）
 
 1. Spotify内の **Marketplace** を開く。
-2. **Extensions** タブで **Connect Output Switcher** を検索する。
+2. **Extensions** タブで **Spicetify Better Output Changer** を検索する。
 3. **Install** をクリックし、表示に従ってリロードする。
 
 ### 方法2：手動インストール（CLI）
@@ -39,8 +39,8 @@ Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイ
 リポジトリをクローンして付属スクリプトを実行する：
 
 ```powershell
-git clone https://github.com/kazeaisu/spicetify-connect-output.git
-cd spicetify-connect-output
+git clone https://github.com/kazeaisu/spicetify-better-output-changer.git
+cd spicetify-better-output-changer
 .\scripts\install.ps1
 ```
 
@@ -54,15 +54,15 @@ spicetify apply
 #### macOS (Bash / Zsh)
 
 ```bash
-git clone https://github.com/kazeaisu/spicetify-connect-output.git
-cd spicetify-connect-output
+git clone https://github.com/kazeaisu/spicetify-better-output-changer.git
+cd spicetify-better-output-changer
 chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
 
 ### アンインストール方法
 
-- **Marketplace**：Marketplace上の **Connect Output Switcher** の削除ボタンから。
+- **Marketplace**：Marketplace上の **Spicetify Better Output Changer** の削除ボタンから。
 - **CLI**：
   ```bash
   spicetify config extensions connectOutput.js-

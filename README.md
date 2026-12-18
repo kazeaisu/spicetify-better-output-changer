@@ -1,19 +1,19 @@
-# Spicetify Connect Output Switcher
+# Spicetify Better Output Changer
 
 [**English**](./README.md) | [**日本語**](./README.ja.md)
 
 A [Spicetify](https://spicetify.app/) extension that embeds Spotify Desktop's native **Audio Output (Beta)** selector and **Exclusive Mode** toggle directly inside the **Connect** side panel.
 
-Instead of opening `Settings → Playback / Audio Output` and clicking through a dropdown every time you switch between headphones, desk speakers, or an external USB DAC, open the Connect panel from the playbar and switch outputs in **one click**.
+Stop digging through `Settings → Audio Output` every time you switch between headphones, speakers, or an external USB DAC—or whenever you want to turn **Exclusive Mode** on for bit-perfect lossless playback and back off for Discord, calls, or YouTube. Everything is now **one click away** in the Connect panel.
 
 ![Preview](./assets/preview.png)
 
-## Features
+## Highlights
 
-- **1-Click Output Switching**: Lists `System default` and all connected local audio endpoints directly under `This computer` inside the Connect panel.
-- **Exclusive Mode Toggle**: Toggle bit-perfect **Exclusive mode** right from the Connect panel whenever a specific hardware output is selected.
-- **Replaces Empty Troubleshooting Clutter**: Automatically hides the redundant *"No other devices found"* troubleshooting tips when no remote Spotify Connect devices are active, while seamlessly coexisting with remote devices if they appear on your network.
-- **Smart Device Labels & Icons**: Automatically splits verbose Windows endpoint names (e.g. `Speakers (Realtek(R) Audio)`) into clean two-line title/subtitle labels and assigns matching icons (headphones, speakers, monitors/HDMI, or system default).
+- **Instant 1-Click Exclusive Mode Toggle**: Bit-perfect **Exclusive Mode** locks your DAC/audio device away from other apps, so you frequently need to flip it ON for focused lossless listening and OFF when switching back to calls, games, or browser audio. With Better Output Changer, the **Enable exclusive mode** switch lives right in the Connect panel—no more opening Settings just to unmute the rest of your PC.
+- **1-Click Output Device Switching**: Lists `System default` and every connected local audio endpoint directly under `This computer` inside the Connect panel—replacing Settings' multi-click dropdown.
+- **Replaces Empty Troubleshooting Clutter**: Automatically hides the redundant *"No other devices found"* troubleshooting tips when no remote Spotify Connect devices are active, while seamlessly coexisting with remote devices whenever they appear on your network.
+- **Smart Device Labels & Icons**: Automatically splits verbose Windows endpoint names (e.g. `Headphones (Realtek(R) Audio)`) into clean two-line title/subtitle labels and assigns matching icons (headphones, speakers, monitors/HDMI, or system default).
 - **In-UI Options Drawer**: Click the sliders icon in the `Output` header to customize display preferences on the fly—no code editing required (ideal for Spicetify Marketplace users).
 - **Theme-Aware Styling**: Adapts automatically to your active Spicetify / Marketplace theme accent color using modern CSS variables (`color-mix`), and exposes clean `--sp-output-*` custom properties for custom CSS tweaks.
 - **Real-Time Sync**: Listens to Spotify's internal device hot-plug and setting change events so plugging/unplugging USB DACs or Bluetooth headphones updates the panel immediately.
@@ -29,7 +29,7 @@ Instead of opening `Settings → Playback / Audio Output` and clicking through a
 ### Option 1: Spicetify Marketplace (Recommended)
 
 1. Open **Marketplace** inside Spotify.
-2. Go to the **Extensions** tab and search for **Connect Output Switcher**.
+2. Go to the **Extensions** tab and search for **Spicetify Better Output Changer**.
 3. Click **Install** and reload Spotify when prompted.
 
 ### Option 2: Manual Installation (CLI)
@@ -39,8 +39,8 @@ Instead of opening `Settings → Playback / Audio Output` and clicking through a
 Clone this repository and run the included installer script:
 
 ```powershell
-git clone https://github.com/kazeaisu/spicetify-connect-output.git
-cd spicetify-connect-output
+git clone https://github.com/kazeaisu/spicetify-better-output-changer.git
+cd spicetify-better-output-changer
 .\scripts\install.ps1
 ```
 
@@ -54,15 +54,15 @@ spicetify apply
 #### macOS (Bash / Zsh)
 
 ```bash
-git clone https://github.com/kazeaisu/spicetify-connect-output.git
-cd spicetify-connect-output
+git clone https://github.com/kazeaisu/spicetify-better-output-changer.git
+cd spicetify-better-output-changer
 chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
 
 ### Uninstallation
 
-- **Marketplace**: Click the trash/uninstall button on **Connect Output Switcher** in Spicetify Marketplace.
+- **Marketplace**: Click the trash/uninstall button on **Spicetify Better Output Changer** in Spicetify Marketplace.
 - **CLI**:
   ```bash
   spicetify config extensions connectOutput.js-

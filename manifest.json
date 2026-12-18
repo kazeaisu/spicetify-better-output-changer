@@ -1,8 +1,8 @@
 {
-  "name": "Connect Output Switcher",
-  "description": "Switch local audio output devices (Settings > Output) and toggle Exclusive Mode directly inside Spotify's Connect panel.",
+  "name": "Spicetify Better Output Changer",
+  "description": "Switch local audio output devices and toggle bit-perfect Exclusive Mode in 1 click directly inside Spotify's Connect panel.",
   "preview": "assets/preview.png",
   "main": "connectOutput.js",
   "readme": "README.md",
-  "tags": ["audio", "output", "connect", "device", "exclusive-mode", "utility"]
+  "tags": ["audio", "output", "exclusive-mode", "lossless", "connect", "device", "utility"]
 }

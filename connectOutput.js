@@ -1,6 +1,6 @@
-// NAME: Connect Output Switcher
+// NAME: Spicetify Better Output Changer
 // AUTHOR: kazeaisu
-// DESCRIPTION: Embeds Spotify's Output (Beta) audio device switcher and Exclusive Mode toggle directly inside the Connect panel.
+// DESCRIPTION: Switch local audio output devices and toggle bit-perfect Exclusive Mode in 1 click directly inside Spotify's Connect panel.
 
 (function connectOutputExtension() {
   const STORAGE_KEY = "spicetify-connect-output:config";

@@ -19,4 +19,4 @@ fi
 
 spicetify config extensions "${EXT_NAME}"
 spicetify apply
-echo "Connect Output Switcher installed successfully!"
+echo "Spicetify Better Output Changer installed successfully!"

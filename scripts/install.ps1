@@ -27,4 +27,4 @@ if ($localSource -and (Test-Path $localSource)) {
 
 spicetify config extensions $extName
 spicetify apply
-Write-Host "Connect Output Switcher installed successfully!" -ForegroundColor Cyan
+Write-Host "Spicetify Better Output Changer installed successfully!" -ForegroundColor Cyan
