@@ -4,19 +4,17 @@
 
 Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイス切り替え）と **Exclusive Mode（排他モード）** を、右下の **Connect（デバイスに接続）パネル** 内から直接操作できるようにする [Spicetify](https://spicetify.app/) 拡張機能。
 
-ヘッドホン・スピーカー・外部USB DACの切り替えだけでなく、**ビットパーフェクト再生のための Exclusive Mode（排他モード）のON/OFF** も、わざわざ設定画面を開くことなくConnectパネルから**ワンクリックで即切り替え**できる。
+ヘッドホン・スピーカー・外部USB DACの切り替えや**Bitperfect再生のための Exclusive Mode（排他モード）のON/OFF** の即時切り替え対応。
 
 ![Preview](./assets/preview.png)
 
 ## 主な特徴
 
-- **Exclusive Mode（排他モード）をワンクリックで即切り替え**：高音質・ビットパーフェクト再生ができる Exclusive Mode は、ONにすると他アプリ（Discord・通話・YouTube・ゲーム等）の音が鳴らなくなるため、頻繁にON/OFFを切り替えたくなる機能だ。本拡張機能なら、設定画面を往復せずにConnectパネル下部のスイッチ一発で切り替えられる。
+- **Exclusive Mode（排他モード）即切り替え**：Bitperfect再生ができる Exclusive Mode を即時ON/OFFする
 - **出力デバイスのワンクリック切り替え**：Connectパネル内の `This computer` 直下に、`System default` および接続中の全ローカル出力デバイスを一覧表示。設定画面のプルダウンより少ない手数で即座に切り替え可能。
 - **"No other devices found"欄の非表示**：他のSpotify Connect機器が見つからない時に表示されるトラブルシューティング案内を自動で非表示にし、空きスペースを有効活用（同一ネットワーク上にスマホ等のConnect機器が現れた場合は、Output欄の下に共存して表示）。
-- **デバイス名の2段分割と自動アイコン判別**：`Headphones (Realtek(R) Audio)` のように長くなりがちなWindowsのデバイス名を「メイン名」と「括弧内の詳細名」の2段に自動分割し、名称からヘッドホン・モニター・スピーカー等のアイコンを自動判別。
-- **パネル内オプション設定**：`Output` 見出し右側のスライダーアイコンから、コード編集なしで表示オプションをその場で切り替え・保存可能（Marketplaceからの導入にも対応）。
 - **テーマカラーの自動追従とCSSカスタマイズ**：現在適用しているSpicetify / Marketplaceテーマのアクセントカラーに `color-mix` で自動追従。さらに `--sp-output-*` CSS変数で細部のデザインを自由に上書き可能。
-- **ホットプラグ・リアルタイム同期**：USB DACやBluetooth機器の抜き差し、設定画面側での変更イベントをリアルタイムに検知して表示を更新。
+- **ホットプラグ・リアルタイム同期**：USB DACやBluetooth機器の抜き差し、設定画面側での変更イベントをリアルタイムに検知。
 
 ## 動作要件
 
