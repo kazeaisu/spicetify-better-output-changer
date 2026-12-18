@@ -2,7 +2,7 @@
 
 [**English**](./README.md) | [**日本語**](./README.ja.md)
 
-A [Spicetify](https://spicetify.app/) extension that embeds Spotify Desktop's native **Audio Output (Beta)** selector and **Exclusive Mode** toggle directly inside the **Connect** side panel.
+A [Spicetify](https://spicetify.app/) extension that embeds Spotify Desktop's native **Audio Output (Beta)** selector and **Exclusive Mode** toggle directly inside the **Connect** side panel. 100% Vibe-coded by Gemini 4 Carbon. No human code.
 
 Stop digging through `Settings → Audio Output` every time you switch between headphones, speakers, or an external USB DAC—or whenever you want to turn **Exclusive Mode** on for bit-perfect lossless playback and back off for Discord, calls, or YouTube. Everything is now **one click away** in the Connect panel.
 
