@@ -10,11 +10,9 @@ Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイ
 
 ## 主な特徴
 
-- **Exclusive Mode（排他モード）即切り替え**：Bitperfect再生ができる Exclusive Mode を即時ON/OFFする
-- **出力デバイスのワンクリック切り替え**：Connectパネル内の `This computer` 直下に、`System default` および接続中の全ローカル出力デバイスを一覧表示。設定画面のプルダウンより少ない手数で即座に切り替え可能。
-- **"No other devices found"欄の非表示**：他のSpotify Connect機器が見つからない時に表示されるトラブルシューティング案内を自動で非表示にし、空きスペースを有効活用（同一ネットワーク上にスマホ等のConnect機器が現れた場合は、Output欄の下に共存して表示）。
-- **テーマカラーの自動追従とCSSカスタマイズ**：現在適用しているSpicetify / Marketplaceテーマのアクセントカラーに `color-mix` で自動追従。さらに `--sp-output-*` CSS変数で細部のデザインを自由に上書き可能。
-- **ホットプラグ・リアルタイム同期**：USB DACやBluetooth機器の抜き差し、設定画面側での変更イベントをリアルタイムに検知。
+- **Exclusive Mode（排他モード）**：Bitperfect再生ができる Exclusive Mode を即時ON/OFF
+- **出力デバイスのワンクリック切り替え**：接続中の全ローカル出力デバイスを一覧表示。
+- **テーマカラーの自動追従とCSSカスタマイズ**：Spicetify / Marketplaceテーマのアクセントカラーに `color-mix` で自動追従。 `--sp-output-*` CSS変数で細部のデザインを自由に上書き可能。
 
 ## 動作要件
 
