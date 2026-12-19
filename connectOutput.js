@@ -18,6 +18,7 @@
     showEqualizerToggle: true,
     showDisconnectedDevices: false,
     showBetaBadge: false,
+    exclusiveShortcut: "Ctrl+Shift+E",
   };
 
   function loadConfig() {
@@ -183,6 +184,70 @@
       margin: 0;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .spicetify-output-shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 4px 4px;
+      margin-top: 2px;
+      border-top: 1px solid var(--sp-output-divider);
+      font-size: 0.75rem;
+      color: var(--sp-output-text);
+    }
+
+    .spicetify-output-shortcut-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .spicetify-output-shortcut-btn {
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--sp-output-divider);
+      background: color-mix(in srgb, var(--sp-output-text) 6%, transparent);
+      color: var(--sp-output-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.6875rem;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .spicetify-output-shortcut-btn:hover {
+      background: var(--sp-output-hover-bg);
+      border-color: color-mix(in srgb, var(--sp-output-text) 25%, transparent);
+    }
+
+    .spicetify-output-shortcut-btn.is-recording {
+      border-color: var(--sp-output-accent);
+      color: var(--sp-output-accent);
+      background: var(--sp-output-active-bg);
+    }
+
+    .spicetify-output-shortcut-clear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--sp-output-subtext);
+      font-size: 0.875rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .spicetify-output-shortcut-clear:hover {
+      background: var(--sp-output-hover-bg);
+      color: var(--sp-output-text);
     }
 
     .spicetify-output-settings-link {
@@ -463,6 +528,13 @@
         optShowEqualizer: "Exclusive mode中にEqualizer切替を表示",
         optShowDisconnected: "未接続の記憶済みデバイスも表示",
         optShowBeta: "Betaバッジを表示",
+        shortcutLabel: "排他モード切替キー",
+        shortcutNone: "未設定",
+        shortcutRecording: "キー入力待ち...",
+        shortcutClear: "ショートカットを解除",
+        shortcutNeedDevice: "先に特定の出力デバイスを選択してください",
+        shortcutToggledOn: "Exclusive mode: ON",
+        shortcutToggledOff: "Exclusive mode: OFF",
         openSpotifySettings: "SpotifyのOutput設定を開く",
         errSwitchDevice: "出力デバイスの切り替えに失敗しました",
         errToggleExclusive: "排他モードの切り替えに失敗しました",
@@ -481,6 +553,13 @@
       optShowEqualizer: "Show Equalizer toggle in Exclusive mode",
       optShowDisconnected: "Show disconnected devices",
       optShowBeta: "Show Beta badge",
+      shortcutLabel: "Exclusive mode shortcut",
+      shortcutNone: "None",
+      shortcutRecording: "Press keys...",
+      shortcutClear: "Clear shortcut",
+      shortcutNeedDevice: "Select a specific output device first",
+      shortcutToggledOn: "Exclusive mode: ON",
+      shortcutToggledOff: "Exclusive mode: OFF",
       openSpotifySettings: "Open Spotify Output settings",
       errSwitchDevice: "Failed to switch audio output device",
       errToggleExclusive: "Failed to toggle Exclusive mode",
@@ -538,6 +617,59 @@
   // ============================================================================
   // 4. Spotify Internal Output API (ExclusiveModeAPI) Resolution
   // ============================================================================
+  function normalizeKeyName(key) {
+    if (!key) return "";
+    if (key === " ") return "Space";
+    if (key.length === 1) return key.toUpperCase();
+    return key;
+  }
+
+  function eventToShortcut(e) {
+    const ignored = ["Control", "Shift", "Alt", "Meta", "OS"];
+    if (ignored.includes(e.key)) return null;
+    const parts = [];
+    if (e.ctrlKey) parts.push("Ctrl");
+    if (e.altKey) parts.push("Alt");
+    if (e.shiftKey) parts.push("Shift");
+    if (e.metaKey) parts.push("Meta");
+    parts.push(normalizeKeyName(e.key));
+    return parts.join("+");
+  }
+
+  function isEditableTarget(target) {
+    if (!(target instanceof HTMLElement)) return false;
+    const tag = target.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+  }
+
+  function parseShortcut(str) {
+    if (typeof str !== "string" || !str.trim()) return null;
+    const tokens = str.split("+").map((p) => p.trim()).filter(Boolean);
+    if (!tokens.length) return null;
+    const spec = { ctrl: false, alt: false, shift: false, meta: false, key: "" };
+    for (const tok of tokens) {
+      const lower = tok.toLowerCase();
+      if (lower === "ctrl" || lower === "control") spec.ctrl = true;
+      else if (lower === "alt" || lower === "option") spec.alt = true;
+      else if (lower === "shift") spec.shift = true;
+      else if (lower === "meta" || lower === "cmd" || lower === "command") spec.meta = true;
+      else spec.key = normalizeKeyName(tok);
+    }
+    return spec.key ? spec : null;
+  }
+
+  function matchesShortcut(e, shortcutStr) {
+    const spec = parseShortcut(shortcutStr);
+    if (!spec) return false;
+    return (
+      !!e.ctrlKey === spec.ctrl &&
+      !!e.altKey === spec.alt &&
+      !!e.shiftKey === spec.shift &&
+      !!e.metaKey === spec.meta &&
+      normalizeKeyName(e.key) === spec.key
+    );
+  }
+
   function resolveExclusiveModeAPI() {
     if (window.Spicetify?.Platform?.ExclusiveModeAPI) {
       return window.Spicetify.Platform.ExclusiveModeAPI;
@@ -631,6 +763,7 @@
       equalizerEnabled: false,
       rawDevices: api.audioDevices?.() || [],
       optionsOpen: false,
+      recordingShortcut: false,
       busy: false,
     };
 
@@ -743,8 +876,14 @@
       }
     }
 
-    async function handleToggleExclusive() {
-      if (state.busy || state.selectedId === DEFAULT_ID) return;
+    async function handleToggleExclusive(showToast = false) {
+      if (state.busy) return;
+      if (state.selectedId === DEFAULT_ID) {
+        if (showToast) {
+          window.Spicetify?.showNotification?.(getCustomStrings().shortcutNeedDevice, true);
+        }
+        return;
+      }
       state.busy = true;
       const next = !state.exclusiveEnabled;
       state.exclusiveEnabled = next;
@@ -752,6 +891,12 @@
 
       try {
         await api.setExclusiveModeEnabled(next);
+        if (showToast) {
+          const s = getCustomStrings();
+          window.Spicetify?.showNotification?.(
+            next ? s.shortcutToggledOn : s.shortcutToggledOff
+          );
+        }
       } catch (err) {
         console.error("[ConnectOutput] Failed to toggle exclusive mode:", err);
         state.exclusiveEnabled = !next;
@@ -826,6 +971,49 @@
         row.appendChild(checkbox);
         drawer.appendChild(row);
       }
+
+      const shortcutRow = document.createElement("div");
+      shortcutRow.className = "spicetify-output-shortcut-row";
+
+      const shortcutLabel = document.createElement("span");
+      shortcutLabel.textContent = strings.shortcutLabel;
+
+      const shortcutControls = document.createElement("div");
+      shortcutControls.className = "spicetify-output-shortcut-controls";
+
+      const shortcutBtn = document.createElement("button");
+      shortcutBtn.type = "button";
+      shortcutBtn.className = `spicetify-output-shortcut-btn${
+        state.recordingShortcut ? " is-recording" : ""
+      }`;
+      shortcutBtn.textContent = state.recordingShortcut
+        ? strings.shortcutRecording
+        : config.exclusiveShortcut || strings.shortcutNone;
+      shortcutBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.recordingShortcut = !state.recordingShortcut;
+        renderAllMounted();
+      });
+      shortcutControls.appendChild(shortcutBtn);
+
+      if (config.exclusiveShortcut && !state.recordingShortcut) {
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "spicetify-output-shortcut-clear";
+        clearBtn.title = strings.shortcutClear;
+        clearBtn.setAttribute("aria-label", strings.shortcutClear);
+        clearBtn.textContent = "×";
+        clearBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.recordingShortcut = false;
+          updateConfigKey("exclusiveShortcut", "");
+        });
+        shortcutControls.appendChild(clearBtn);
+      }
+
+      shortcutRow.appendChild(shortcutLabel);
+      shortcutRow.appendChild(shortcutControls);
+      drawer.appendChild(shortcutRow);
 
       const settingsLink = document.createElement("button");
       settingsLink.type = "button";
@@ -904,6 +1092,9 @@
       optBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         state.optionsOpen = !state.optionsOpen;
+        if (!state.optionsOpen) {
+          state.recordingShortcut = false;
+        }
         renderAllMounted();
       });
       actions.appendChild(optBtn);
@@ -993,6 +1184,9 @@
         const exRow = document.createElement("div");
         exRow.className = `spicetify-output-exclusive${isDefaultSelected ? " is-disabled" : ""}`;
         exRow.dataset.exclusive = String(state.exclusiveEnabled);
+        if (config.exclusiveShortcut) {
+          exRow.title = `${exclusiveTitle} (${config.exclusiveShortcut})`;
+        }
 
         const exText = document.createElement("div");
         exText.className = "spicetify-output-exclusive-text";
@@ -1133,6 +1327,32 @@
       }
     }
 
+    function onKeyDown(e) {
+      if (state.recordingShortcut) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key === "Escape") {
+          state.recordingShortcut = false;
+          renderAllMounted();
+          return;
+        }
+        const combo = eventToShortcut(e);
+        if (!combo) return;
+        state.recordingShortcut = false;
+        updateConfigKey("exclusiveShortcut", combo);
+        return;
+      }
+
+      if (!config.exclusiveShortcut || isEditableTarget(e.target)) return;
+      if (matchesShortcut(e, config.exclusiveShortcut)) {
+        e.preventDefault();
+        e.stopPropagation();
+        handleToggleExclusive(true);
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown, true);
+
     mountIfNeeded();
 
     let scheduled = false;
@@ -1151,6 +1371,7 @@
     });
 
     window.__spicetifyConnectOutputCleanup = () => {
+      window.removeEventListener("keydown", onKeyDown, true);
       observer.disconnect();
       unsubscribers.forEach((u) => {
         try {

@@ -12,6 +12,7 @@ Stop digging through `Settings → Audio Output` every time you switch between h
 
 - **Instant 1-Click Exclusive Mode Toggle**: Bit-perfect **Exclusive Mode** locks your DAC/audio device away from other apps, so you frequently need to flip it ON for focused lossless listening and OFF when switching back to calls, games, or browser audio. With Better Output Changer, the **Enable exclusive mode** switch lives right in the Connect panel—no more opening Settings just to unmute the rest of your PC.
 - **Equalizer Toggle for Bit-Perfect Playback**: When **Exclusive Mode** is turned ON, an **Equalizer** toggle automatically appears right below it so you can easily disable Spotify's EQ for pure bit-perfect output.
+- **Customizable Keyboard Shortcut**: Toggle Exclusive Mode from anywhere inside Spotify with `Ctrl+Shift+E` by default (rebindable or clearable directly from the sliders options drawer).
 - **1-Click Output Device Switching**: Lists `System default` and every connected local audio endpoint directly under `This computer` inside the Connect panel—replacing Settings' multi-click dropdown.
 - **Replaces Empty Troubleshooting Clutter**: Automatically hides the redundant *"No other devices found"* troubleshooting tips when no remote Spotify Connect devices are active, while seamlessly coexisting with remote devices whenever they appear on your network.
 - **Smart Device Labels & Icons**: Automatically splits verbose Windows endpoint names (e.g. `Headphones (Realtek(R) Audio)`) into clean two-line title/subtitle labels and assigns matching icons (headphones, speakers, monitors/HDMI, or system default).
@@ -84,6 +85,7 @@ Click the **sliders button** on the right side of the `Output` heading inside th
 | **Show Equalizer toggle in Exclusive mode** | `On` | Displays an Equalizer toggle right below Exclusive mode when Exclusive mode is enabled. |
 | **Show disconnected devices** | `Off` | Displays previously remembered devices that are currently unplugged (`present: false`). |
 | **Show Beta badge** | `Off` | Shows Spotify's `Beta` badge next to the `Output` heading. |
+| **Exclusive mode shortcut** | `Ctrl+Shift+E` | Keyboard shortcut to toggle Exclusive mode anywhere inside Spotify. Click to record a new combo or `×` to disable. |
 
 ## Custom CSS Styling
 
