@@ -11,6 +11,7 @@ Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイ
 ## 主な特徴
 
 - **Exclusive Mode（排他モード）**：Bitperfect再生ができる Exclusive Mode を即時ON/OFF
+- **Exclusive Mode時のEqualizer切替**：Exclusive ModeをONにすると直下に **Equalizer** トグルを表示し、Bit-perfect再生向けにすぐOFF可能
 - **出力デバイスのワンクリック切り替え**：接続中の全ローカル出力デバイスを一覧表示。
 - **テーマカラーの自動追従とCSSカスタマイズ**：Spicetify / Marketplaceテーマのアクセントカラーに `color-mix` で自動追従。 `--sp-output-*` CSS変数で細部のデザインを自由に上書き可能。
 
@@ -76,6 +77,7 @@ Connectパネル内の `Output` 見出し右から設定可能（`localStorage`�
 | **デバイス名を2段に分けて表示** | `ON` | `ヘッドホン (USB DAC)` のような名前をメイン名と詳細名の2行に分割する。 |
 | **排他モード (Exclusive mode) を表示** | `ON` | Outputカード下部に排他モードのトグルスイッチを表示する。 |
 | **規定デバイス選択中も排他モード欄を残す** | `ON` | `System default` 選択時も排他モード欄を無効状態で残し、切り替え時のレイアウトのガタつきを防ぐ。 |
+| **Exclusive mode中にEqualizer切替を表示** | `ON` | Exclusive modeをONにした時、その下にEqualizerのON/OFFトグルを表示する。 |
 | **未接続の記憶済みデバイスも表示** | `OFF` | 現在接続されていない過去の記憶済みデバイス（`present: false`）も一覧に含める。 |
 | **Betaバッジを表示** | `OFF` | `Output` 見出しの横に `Beta` バッジを表示する。 |
 

@@ -15,6 +15,7 @@
     splitDeviceName: true,
     showExclusiveMode: true,
     alwaysShowExclusiveMode: true,
+    showEqualizerToggle: true,
     showDisconnectedDevices: false,
     showBetaBadge: false,
   };
@@ -374,6 +375,23 @@
       color: var(--sp-output-subtext);
     }
 
+    .spicetify-output-exclusive-hint.is-warning {
+      color: var(--sp-output-accent);
+      opacity: 0.9;
+    }
+
+    /* Nested Equalizer sub-row shown when Exclusive mode is ON */
+    .spicetify-output-subrow {
+      padding-left: 18px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .spicetify-output-divider.is-subtle {
+      margin: 2px 10px 2px 18px;
+      opacity: 0.55;
+    }
+
     /* Toggle Switch */
     .spicetify-output-switch {
       position: relative;
@@ -436,29 +454,37 @@
       return {
         optionsTooltip: "表示オプション",
         exclusiveHint: "特定のデバイスを選択すると有効化可能",
+        eqHintOn: "Bit-perfect再生ではOFFを推奨",
+        eqHintOff: "OFF (Bit-perfect)",
         optHideTroubleshooting: "「他のデバイスが見つかりません」を隠す",
         optSplitName: "デバイス名を2段に分けて表示",
         optShowExclusive: "排他モード (Exclusive mode) を表示",
         optAlwaysExclusive: "規定デバイス選択中も排他モード欄を残す",
+        optShowEqualizer: "Exclusive mode中にEqualizer切替を表示",
         optShowDisconnected: "未接続の記憶済みデバイスも表示",
         optShowBeta: "Betaバッジを表示",
         openSpotifySettings: "SpotifyのOutput設定を開く",
         errSwitchDevice: "出力デバイスの切り替えに失敗しました",
         errToggleExclusive: "排他モードの切り替えに失敗しました",
+        errToggleEqualizer: "Equalizerの切り替えに失敗しました",
       };
     }
     return {
       optionsTooltip: "Display options",
       exclusiveHint: "Select a specific device to enable",
+      eqHintOn: "Recommended off for bit-perfect",
+      eqHintOff: "Off (bit-perfect)",
       optHideTroubleshooting: 'Hide "No other devices found" section',
       optSplitName: "Split device name into two lines",
       optShowExclusive: "Show Exclusive mode toggle",
       optAlwaysExclusive: "Keep Exclusive mode visible on System default",
+      optShowEqualizer: "Show Equalizer toggle in Exclusive mode",
       optShowDisconnected: "Show disconnected devices",
       optShowBeta: "Show Beta badge",
       openSpotifySettings: "Open Spotify Output settings",
       errSwitchDevice: "Failed to switch audio output device",
       errToggleExclusive: "Failed to toggle Exclusive mode",
+      errToggleEqualizer: "Failed to toggle Equalizer",
     };
   }
 
@@ -531,12 +557,40 @@
     return null;
   }
 
+  function resolveEqualizerAPI() {
+    if (window.Spicetify?.Platform?.EqualizerAPI) {
+      return window.Spicetify.Platform.EqualizerAPI;
+    }
+    if (typeof window.Spicetify?._platform?.getEqualizerAPI === "function") {
+      try {
+        return window.Spicetify._platform.getEqualizerAPI();
+      } catch {
+        return null;
+      }
+    }
+    const map = window.Spicetify?.Platform?.Registry?._map;
+    if (map) {
+      for (const [sym] of map.entries()) {
+        if (sym?.description === "EqualizerAPI") {
+          try {
+            return window.Spicetify.Platform.Registry.resolve(sym);
+          } catch {
+            return null;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   // ============================================================================
   // 5. Initialization, Event Subscriptions & DOM Lifecycle
   // ============================================================================
   let retries = 0;
   function init() {
     const api = resolveExclusiveModeAPI();
+    const eqApi = resolveEqualizerAPI();
+    const eqSupported = !!(eqApi && (eqApi.isSupported?.() ?? true) && typeof eqApi.setEnabledState === "function");
     if (!api || !window.Spicetify?.Platform) {
       if (++retries <= MAX_INIT_RETRIES) {
         setTimeout(init, 150);
@@ -574,6 +628,7 @@
     const state = {
       selectedId: normalizeId(api.selectedAudioDevice?.()),
       exclusiveEnabled: !!api.exclusiveModeEnabled?.(),
+      equalizerEnabled: false,
       rawDevices: api.audioDevices?.() || [],
       optionsOpen: false,
       busy: false,
@@ -616,6 +671,21 @@
       [u1, u2, u3].forEach((u) => {
         if (typeof u === "function") unsubscribers.push(u);
       });
+    }
+
+    if (eqSupported && typeof eqApi.subscribeToEnabledState === "function") {
+      try {
+        const uEq = eqApi.subscribeToEnabledState((enabled) => {
+          const next = !!enabled;
+          if (next !== state.equalizerEnabled) {
+            state.equalizerEnabled = next;
+            renderAllMounted();
+          }
+        });
+        if (typeof uEq === "function") unsubscribers.push(uEq);
+      } catch (err) {
+        console.warn("[ConnectOutput] Failed to subscribe to EqualizerAPI:", err);
+      }
     }
 
     function updateConfigKey(key, value) {
@@ -692,6 +762,22 @@
       }
     }
 
+    function handleToggleEqualizer() {
+      if (!eqSupported) return;
+      const next = !state.equalizerEnabled;
+      state.equalizerEnabled = next;
+      renderAllMounted();
+
+      try {
+        eqApi.setEnabledState(next);
+      } catch (err) {
+        console.error("[ConnectOutput] Failed to toggle Equalizer:", err);
+        state.equalizerEnabled = !next;
+        window.Spicetify?.showNotification?.(getCustomStrings().errToggleEqualizer, true);
+        renderAllMounted();
+      }
+    }
+
     function openOutputSettings() {
       window.Spicetify?.Platform?.History?.push?.(
         "/preferences?highlight=output_device_selection"
@@ -715,6 +801,7 @@
         ["splitDeviceName", strings.optSplitName],
         ["showExclusiveMode", strings.optShowExclusive],
         ["alwaysShowExclusiveMode", strings.optAlwaysExclusive],
+        ["showEqualizerToggle", strings.optShowEqualizer],
         ["showDisconnectedDevices", strings.optShowDisconnected],
         ["showBetaBadge", strings.optShowBeta],
       ];
@@ -950,6 +1037,61 @@
         });
 
         card.appendChild(exRow);
+
+        const showEqualizerRow =
+          eqSupported &&
+          config.showEqualizerToggle &&
+          state.exclusiveEnabled &&
+          !isDefaultSelected;
+
+        if (showEqualizerRow) {
+          const eqDivider = document.createElement("div");
+          eqDivider.className = "spicetify-output-divider is-subtle";
+          card.appendChild(eqDivider);
+
+          const eqTitleText = t("equalizer.equalizer", "Equalizer");
+          const eqRow = document.createElement("div");
+          eqRow.className = "spicetify-output-exclusive spicetify-output-subrow";
+          eqRow.dataset.equalizer = String(state.equalizerEnabled);
+
+          const eqText = document.createElement("div");
+          eqText.className = "spicetify-output-exclusive-text";
+
+          const eqTitle = document.createElement("span");
+          eqTitle.className = "spicetify-output-exclusive-title";
+          eqTitle.textContent = eqTitleText;
+          eqText.appendChild(eqTitle);
+
+          const eqHint = document.createElement("span");
+          eqHint.className = `spicetify-output-exclusive-hint${
+            state.equalizerEnabled ? " is-warning" : ""
+          }`;
+          eqHint.textContent = state.equalizerEnabled ? strings.eqHintOn : strings.eqHintOff;
+          eqText.appendChild(eqHint);
+
+          const eqSwitch = document.createElement("button");
+          eqSwitch.type = "button";
+          eqSwitch.role = "switch";
+          eqSwitch.setAttribute("aria-checked", String(state.equalizerEnabled));
+          eqSwitch.setAttribute("aria-label", eqTitleText);
+          eqSwitch.className = `spicetify-output-switch${
+            state.equalizerEnabled ? " is-checked" : ""
+          }`;
+
+          const eqThumb = document.createElement("span");
+          eqThumb.className = "spicetify-output-switch-thumb";
+          eqSwitch.appendChild(eqThumb);
+
+          eqRow.appendChild(eqText);
+          eqRow.appendChild(eqSwitch);
+
+          eqRow.addEventListener("click", (e) => {
+            e.stopPropagation();
+            handleToggleEqualizer();
+          });
+
+          card.appendChild(eqRow);
+        }
       }
 
       section.appendChild(card);
