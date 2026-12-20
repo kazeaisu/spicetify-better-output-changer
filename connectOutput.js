@@ -1,4 +1,4 @@
-// NAME: Spicetify Better Output Changer
+// NAME: Spicetify Easy Exclusive
 // AUTHOR: kazeaisu
 // DESCRIPTION: Switch local audio output devices and toggle bit-perfect Exclusive Mode in 1 click directly inside Spotify's Connect panel.
 

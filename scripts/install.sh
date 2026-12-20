@@ -19,4 +19,4 @@ fi
 
 spicetify config extensions "${EXT_NAME}"
 spicetify apply
-echo "Spicetify Better Output Changer installed successfully!"
+echo "Spicetify Easy Exclusive installed successfully!"

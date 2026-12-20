@@ -7,4 +7,4 @@ if (Test-Path $extPath) {
     Remove-Item -Path $extPath -Force
 }
 spicetify apply
-Write-Host "Spicetify Better Output Changer uninstalled." -ForegroundColor Yellow
+Write-Host "Spicetify Easy Exclusive uninstalled." -ForegroundColor Yellow

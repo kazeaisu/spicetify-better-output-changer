@@ -1,4 +1,4 @@
-# Spicetify Better Output Changer
+# Spicetify Easy Exclusive
 
 [**English**](./README.md) | [**日本語**](./README.ja.md)
 
@@ -12,7 +12,7 @@ Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイ
 
 - **Exclusive Mode（排他モード）**：Bitperfect再生ができる Exclusive Mode を即時ON/OFF
 - **Exclusive Mode時のEqualizer切替**：Exclusive ModeをONにすると直下に **Equalizer** トグルを表示し、Bit-perfect再生向けにすぐOFF可能
-- **ショートカット切替**：デフォルト `Ctrl+Shift+E` でExclusive ModeをどこからでもON/OFF可能（スライダーメニューから変更・解除可）
+- **ショートカット切替（Spotifyフォーカス時）**：デフォルト `Ctrl+Shift+E` でExclusive ModeをON/OFF可能（スライダーメニューから変更・解除可）
 - **出力デバイスのワンクリック切り替え**：接続中の全ローカル出力デバイスを一覧表示。
 - **テーマカラーの自動追従とCSSカスタマイズ**：Spicetify / Marketplaceテーマのアクセントカラーに `color-mix` で自動追従。 `--sp-output-*` CSS変数で細部のデザインを自由に上書き可能。
 
@@ -27,7 +27,7 @@ Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイ
 ### 方法1：Spicetify Marketplace から導入（推奨）
 
 1. Spotify内の **Marketplace** を開く。
-2. **Extensions** タブで **Spicetify Better Output Changer** を検索する。
+2. **Extensions** タブで **Spicetify Easy Exclusive** を検索する。
 3. **Install** をクリックし、表示に従ってリロードする。
 
 ### 方法2：手動インストール（CLI）
@@ -37,8 +37,8 @@ Spotifyデスクトップ版の **Settings → Output (Beta)**（出力デバイ
 リポジトリをクローンして付属スクリプトを実行する：
 
 ```powershell
-git clone https://github.com/kazeaisu/spicetify-better-output-changer.git
-cd spicetify-better-output-changer
+git clone https://github.com/kazeaisu/spicetify-easy-exclusive.git
+cd spicetify-easy-exclusive
 .\scripts\install.ps1
 ```
 
@@ -52,15 +52,15 @@ spicetify apply
 #### macOS (Bash / Zsh)
 
 ```bash
-git clone https://github.com/kazeaisu/spicetify-better-output-changer.git
-cd spicetify-better-output-changer
+git clone https://github.com/kazeaisu/spicetify-easy-exclusive.git
+cd spicetify-easy-exclusive
 chmod +x scripts/install.sh
 ./scripts/install.sh
 ```
 
 ### アンインストール方法
 
-- **Marketplace**：Marketplace上の **Spicetify Better Output Changer** の削除ボタンから。
+- **Marketplace**：Marketplace上の **Spicetify Easy Exclusive** の削除ボタンから。
 - **CLI**：
   ```bash
   spicetify config extensions connectOutput.js-
@@ -81,7 +81,7 @@ Connectパネル内の `Output` 見出し右から設定可能（`localStorage`�
 | **Exclusive mode中にEqualizer切替を表示** | `ON` | Exclusive modeをONにした時、その下にEqualizerのON/OFFトグルを表示する。 |
 | **未接続の記憶済みデバイスも表示** | `OFF` | 現在接続されていない過去の記憶済みデバイス（`present: false`）も一覧に含める。 |
 | **Betaバッジを表示** | `OFF` | `Output` 見出しの横に `Beta` バッジを表示する。 |
-| **排他モード切替キー** | `Ctrl+Shift+E` | Exclusive modeをON/OFFするショートカット。クリックで任意キーに変更、`×` で解除。 |
+| **排他モード切替キー** | `Ctrl+Shift+E` | Spotifyフォーカス時にExclusive modeをON/OFFするショートカット。クリックで任意キーに変更、`×` で解除。 |
 
 ## CSSによるデザイン調整
 
